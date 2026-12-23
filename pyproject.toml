@@ -1,0 +1,38 @@
+[project]
+name = "imaging-research-agent"
+version = "0.1.0"
+description = "A LangGraph agent that researches medical imaging questions with real tools and a visible trace"
+requires-python = ">=3.11"
+license = "MIT"
+dependencies = [
+  "langgraph>=1.0,<2",
+  "langchain>=1.0,<2",
+  "langchain-anthropic>=1.0,<2",
+  "langchain-openai>=1.0,<2",
+  "pydicom>=3.0",
+  "httpx>=0.27",
+  "defusedxml>=0.7",
+  "pydantic-settings>=2.10",
+  "streamlit>=1.45",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.12"]
+
+[project.scripts]
+imaging-agent = "imaging_agent.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/imaging_agent"]
+
+[tool.ruff]
+line-length = 100
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
